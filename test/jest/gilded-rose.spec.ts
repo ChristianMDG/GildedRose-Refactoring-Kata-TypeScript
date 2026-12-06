@@ -80,16 +80,14 @@ describe('Sulfuras', () => {
   });
 });
 
-describe('Conjured (comportement actuel : traité comme un article normal)', () => {
-  it('perd 1 de qualité par jour', () => {
-    const item = updateOnce(CONJURED, 10, 20);
-    expect(item.sellIn).toBe(9);
-    expect(item.quality).toBe(19);
-  });
-
-  it('perd 2 de qualité une fois la date passée', () => {
-    const item = updateOnce(CONJURED, 0, 10);
-    expect(item.sellIn).toBe(-1);
-    expect(item.quality).toBe(8);
+describe('Conjured', () => {
+  it.each([
+    ['perd 2 de qualité par jour', 10, 20, 9, 18],
+    ['perd 4 de qualité une fois la date passée', 0, 10, -1, 6],
+    ['ne descend jamais sous 0', 5, 1, 4, 0],
+  ])('%s', (_desc, sellIn, quality, expSellIn, expQuality) => {
+    const item = updateOnce(CONJURED, sellIn, quality);
+    expect(item.sellIn).toBe(expSellIn);
+    expect(item.quality).toBe(expQuality);
   });
 });
