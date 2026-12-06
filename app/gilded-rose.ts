@@ -12,6 +12,7 @@ export class Item {
 const AGED_BRIE = 'Aged Brie';
 const BACKSTAGE = 'Backstage passes to a TAFKAL80ETC concert';
 const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+const MAX_QUALITY = 50;
 
 export class GildedRose {
   items: Array<Item>;
@@ -28,8 +29,26 @@ export class GildedRose {
   }
 }
 
+function increaseQuality(item: Item): void {
+  if (item.quality < MAX_QUALITY) item.quality += 1;
+}
+
+function decreaseQuality(item: Item): void {
+  if (item.quality > 0) item.quality -= 1;
+}
+
+function updateAgedBrie(item: Item): void {
+  item.sellIn -= 1;
+  increaseQuality(item);
+  if (item.sellIn < 0) increaseQuality(item);
+}
+
 function updateItem(item: Item): void {
   if (item.name === SULFURAS) return;
+  if (item.name === AGED_BRIE) {
+    updateAgedBrie(item);
+    return;
+  }
   if (item.name != AGED_BRIE && item.name != BACKSTAGE) {
     if (item.quality > 0) {
       if (item.name != SULFURAS) {
