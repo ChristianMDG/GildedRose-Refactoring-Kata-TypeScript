@@ -79,3 +79,17 @@ describe('Sulfuras', () => {
     expect(item.quality).toBe(quality);
   });
 });
+
+describe('Conjured (comportement actuel : traité comme un article normal)', () => {
+  it('perd 1 de qualité par jour', () => {
+    const item = updateOnce(CONJURED, 10, 20);
+    expect(item.sellIn).toBe(9);
+    expect(item.quality).toBe(19);
+  });
+
+  it('perd 2 de qualité une fois la date passée', () => {
+    const item = updateOnce(CONJURED, 0, 10);
+    expect(item.sellIn).toBe(-1);
+    expect(item.quality).toBe(8);
+  });
+});
