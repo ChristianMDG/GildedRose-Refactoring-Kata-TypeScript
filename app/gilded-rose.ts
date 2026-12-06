@@ -29,6 +29,7 @@ export class GildedRose {
 }
 
 function updateItem(item: Item): void {
+  if (item.name === SULFURAS) return;
   if (item.name != AGED_BRIE && item.name != BACKSTAGE) {
     if (item.quality > 0) {
       if (item.name != SULFURAS) {
