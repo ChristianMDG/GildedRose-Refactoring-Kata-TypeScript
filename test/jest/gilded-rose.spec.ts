@@ -67,3 +67,15 @@ describe('Backstage passes - plafond à 50', () => {
     expect(item.quality).toBe(expQuality);
   });
 });
+
+describe('Sulfuras', () => {
+  it.each([
+    ['ne change jamais', 10, 80],
+    ['ne change pas à sellIn 0', 0, 80],
+    ['ne change pas à sellIn négatif', -1, 80],
+  ])('%s', (_desc, sellIn, quality) => {
+    const item = updateOnce(SULFURAS, sellIn, quality);
+    expect(item.sellIn).toBe(sellIn);
+    expect(item.quality).toBe(quality);
+  });
+});
