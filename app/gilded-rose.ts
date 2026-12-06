@@ -43,10 +43,22 @@ function updateAgedBrie(item: Item): void {
   if (item.sellIn < 0) increaseQuality(item);
 }
 
+function updateBackstage(item: Item): void {
+  increaseQuality(item);
+  if (item.sellIn < 11) increaseQuality(item);
+  if (item.sellIn < 6) increaseQuality(item);
+  item.sellIn -= 1;
+  if (item.sellIn < 0) item.quality = 0;
+}
+
 function updateItem(item: Item): void {
   if (item.name === SULFURAS) return;
   if (item.name === AGED_BRIE) {
     updateAgedBrie(item);
+    return;
+  }
+  if (item.name === BACKSTAGE) {
+    updateBackstage(item);
     return;
   }
   if (item.name != AGED_BRIE && item.name != BACKSTAGE) {
