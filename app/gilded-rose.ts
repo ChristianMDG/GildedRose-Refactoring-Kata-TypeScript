@@ -57,14 +57,16 @@ function updateNormal(item: Item): void {
 }
 
 function updateItem(item: Item): void {
-  if (item.name === SULFURAS) return;
-  if (item.name === AGED_BRIE) {
-    updateAgedBrie(item);
-    return;
+  switch (item.name) {
+    case SULFURAS:
+      return;
+    case AGED_BRIE:
+      updateAgedBrie(item);
+      return;
+    case BACKSTAGE:
+      updateBackstage(item);
+      return;
+    default:
+      updateNormal(item);
   }
-  if (item.name === BACKSTAGE) {
-    updateBackstage(item);
-    return;
-  }
-  updateNormal(item);
 }
