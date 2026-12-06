@@ -38,3 +38,19 @@ describe('Aged Brie', () => {
     expect(item.quality).toBe(expQuality);
   });
 });
+
+describe('Backstage passes - paliers et expiration', () => {
+  it.each([
+    ['+1 quand il reste plus de 10 jours', 15, 20, 14, 21],
+    ['+1 quand il reste exactement 11 jours', 11, 20, 10, 21],
+    ['+2 quand il reste 10 jours', 10, 20, 9, 22],
+    ['+2 quand il reste 6 jours', 6, 20, 5, 22],
+    ['+3 quand il reste 5 jours', 5, 20, 4, 23],
+    ['+3 quand il reste 1 jour', 1, 20, 0, 23],
+    ['tombe à 0 une fois le concert passé', 0, 20, -1, 0],
+  ])('%s', (_desc, sellIn, quality, expSellIn, expQuality) => {
+    const item = updateOnce(BACKSTAGE, sellIn, quality);
+    expect(item.sellIn).toBe(expSellIn);
+    expect(item.quality).toBe(expQuality);
+  });
+});
