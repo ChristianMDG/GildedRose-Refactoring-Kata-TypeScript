@@ -54,3 +54,16 @@ describe('Backstage passes - paliers et expiration', () => {
     expect(item.quality).toBe(expQuality);
   });
 });
+
+describe('Backstage passes - plafond à 50', () => {
+  it.each([
+    ['palier 10 jours, départ 49', 10, 49, 9, 50],
+    ['palier 5 jours, départ 49', 5, 49, 4, 50],
+    ['palier 5 jours, départ 48', 5, 48, 4, 50],
+    ['loin du concert, départ 50', 15, 50, 14, 50],
+  ])('%s', (_desc, sellIn, quality, expSellIn, expQuality) => {
+    const item = updateOnce(BACKSTAGE, sellIn, quality);
+    expect(item.sellIn).toBe(expSellIn);
+    expect(item.quality).toBe(expQuality);
+  });
+});
